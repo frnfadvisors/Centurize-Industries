@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Centurize Industries — Transaction Explainer</title>
+<style>
+  :root{--red:#C8102E;--red-deep:#9A0C23;--ink:#141414;--ink2:#2a2a2a;--paper:#FBF9F6;--card:#fff;--gold:#C9A24B;--grey:#6c6c6c;--line:#e4ddd3;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{font-family:'Archivo',sans-serif;background:#52555c;color:var(--ink);padding:24px 0;}
+  .page{width:210mm;height:296mm;overflow:hidden;margin:0 auto;background:radial-gradient(1100px 540px at 84% -8%,rgba(200,16,46,.06),transparent 60%),var(--paper);position:relative;box-shadow:0 26px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;}
+  .page::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");mix-blend-mode:multiply;}
+  .inner{position:relative;z-index:2;padding:0 13mm 0;flex:1;display:flex;flex-direction:column;}
+
+  /* masthead */
+  .mast{flex:none;position:relative;background:linear-gradient(125deg,#1b1b1b 0%,#2a0c12 55%,var(--red-deep) 130%);color:#fff;padding:15px 13mm 13px;overflow:hidden;}
+  .mast::before{content:"";position:absolute;right:-60px;top:-120px;width:380px;height:380px;background:radial-gradient(circle,rgba(200,16,46,.55),transparent 65%);filter:blur(8px);}
+  .mast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red));}
+  .brow{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;}
+  .kick{font-family:'Archivo Narrow';font-weight:600;letter-spacing:.4em;text-transform:uppercase;font-size:9.5px;color:var(--gold);}
+  .frnf{font-weight:900;letter-spacing:.06em;font-size:14px;text-align:right;line-height:1;}
+  .frnf small{display:block;font-weight:500;letter-spacing:.3em;font-size:7px;color:#c9c2bb;margin-top:3px;}
+  h1.t{font-family:'Fraunces',serif;font-weight:900;font-size:31px;line-height:.98;margin-top:8px;letter-spacing:-.015em;position:relative;z-index:2;}
+  h1.t em{color:var(--red);font-style:italic;}
+  .sub{position:relative;z-index:2;margin-top:6px;max-width:150mm;font-size:10px;line-height:1.42;color:#e9e3dc;}
+
+  /* deal strip */
+  .strip{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:#fff;}
+  .strip .c{padding:8px 12px;border-right:1px solid rgba(255,255,255,.09);}
+  .strip .c:last-child{border-right:none;}
+  .strip .l{font-family:'Archivo Narrow';letter-spacing:.16em;text-transform:uppercase;font-size:8px;color:#9a948d;}
+  .strip .v{font-family:'Fraunces',serif;font-weight:700;font-size:20px;line-height:1;margin-top:3px;}
+  .strip .v span{font-size:11px;color:var(--gold);font-weight:600;}
+  .strip .s{font-size:7.8px;color:#b8b2ab;margin-top:3px;}
+
+  .sec{display:flex;align-items:center;gap:9px;margin:9px 0 6px;}
+  .sec .n{font-family:'Fraunces',serif;font-weight:900;font-size:12px;color:#fff;background:var(--red);width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+  .sec h2{font-weight:800;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;}
+  .sec .r{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
+
+  .lede{font-size:9.6px;line-height:1.46;color:var(--ink2);text-align:justify;}
+  .lede b{color:var(--ink);}
+  .lede .drop{font-family:'Fraunces',serif;font-weight:900;font-size:30px;float:left;line-height:.72;margin:4px 8px 0 0;color:var(--red);}
+
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:start;}
+  .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;align-items:start;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 11px;box-shadow:0 4px 12px rgba(20,20,20,.05);}
+  .card .k{font-family:'Archivo Narrow';letter-spacing:.18em;text-transform:uppercase;font-size:7.8px;color:var(--red);font-weight:700;}
+  .card .h{font-family:'Fraunces',serif;font-weight:700;font-size:13px;margin-top:1px;}
+  .card .d{font-size:8.5px;line-height:1.4;color:var(--grey);margin-top:2px;}
+  .card.gold{border-left:4px solid var(--gold);}
+  .card.red{border-left:4px solid var(--red);}
+  .card.ink{border-left:4px solid var(--ink);}
+
+  .ticks{list-style:none;}
+  .ticks li{position:relative;padding-left:15px;font-size:8.8px;line-height:1.38;color:var(--ink2);margin-bottom:3px;}
+  .ticks li::before{content:"";position:absolute;left:0;top:4px;width:7px;height:7px;border-radius:2px;background:var(--red);transform:rotate(45deg);}
+  .ticks.gold li::before{background:var(--gold);}
+
+  /* commercial model terms */
+  .terms{background:var(--card);border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 4px 12px rgba(20,20,20,.05);}
+  .tr{display:flex;justify-content:space-between;align-items:baseline;padding:4px 11px;border-bottom:1px solid var(--line);gap:6px;}
+  .tr:last-child{border-bottom:none;}
+  .tr:nth-child(even){background:#faf6f1;}
+  .tk{font-size:8.6px;color:var(--grey);font-weight:500;}
+  .tv{font-weight:800;font-size:9.6px;text-align:right;}
+  .tv em{color:var(--red);font-style:normal;}
+
+  /* milestone mini */
+  .ms{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative;margin-top:2px;}
+  .ms::before{content:"";position:absolute;left:7%;right:7%;top:10px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 11px);}
+  .msi{text-align:center;position:relative;}
+  .msi .nd{width:21px;height:21px;border-radius:50%;margin:0 auto;background:#fff;border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:900;font-size:10px;color:var(--red);position:relative;z-index:2;}
+  .msi.go .nd{background:var(--red);color:#fff;}
+  .msi .p{font-family:'Fraunces',serif;font-weight:900;font-size:11px;margin-top:4px;}
+  .msi .a{font-size:7px;color:var(--grey);font-weight:600;}
+
+  /* business case table */
+  table.fin{width:100%;border-collapse:collapse;background:var(--card);border-radius:9px;overflow:hidden;box-shadow:0 4px 12px rgba(20,20,20,.05);font-size:8.8px;}
+  table.fin th{background:var(--ink);color:#fff;font-family:'Archivo Narrow';letter-spacing:.1em;text-transform:uppercase;font-size:8px;padding:5px 10px;text-align:right;}
+  table.fin th:first-child{text-align:left;}
+  table.fin td{padding:3.6px 10px;border-bottom:1px solid var(--line);text-align:right;}
+  table.fin td:first-child{text-align:left;font-weight:600;color:var(--ink2);}
+  table.fin tr:nth-child(even) td{background:#faf6f1;}
+  table.fin tr.tot td{background:var(--ink);color:#fff;font-weight:800;border-bottom:none;}
+  table.fin tr.tot td:first-child{color:#fff;}
+  table.fin tr.gold td{background:linear-gradient(90deg,#fdf6e7,#faf0d8);font-weight:800;}
+  table.fin tr.gold td em{color:var(--red-deep);font-style:normal;}
+
+  .foot{flex:none;margin-top:auto;background:var(--ink);color:#fff;padding:9px 13mm;display:flex;justify-content:space-between;align-items:center;position:relative;}
+  .foot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red));}
+  .foot .tag{font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:11px;color:var(--gold);}
+  .foot .meta{font-family:'Archivo Narrow';font-size:7.6px;letter-spacing:.12em;text-transform:uppercase;color:#aaa49d;text-align:right;line-height:1.5;}
+  .foot .meta b{color:#fff;}
+  .disc{font-size:6.8px;line-height:1.3;color:var(--grey);font-style:italic;margin-top:5px;}
+  @media print{body{background:none;padding:0;}.page{margin:0;box-shadow:none;}}
+  @page{size:A4;margin:0;}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="mast">
+    <div class="brow">
+      <div class="kick">Transaction Explainer · One-Pager</div>
+      <div class="frnf">FRNF<small>PROJECT ADVISORS</small></div>
+    </div>
+    <h1 class="t">Centurize Industries <em>—</em> Gaming &amp; Tote</h1>
+    <p class="sub">A two-phase funding and growth transaction: licensed <b style="color:#fff">Fortune Spin</b> gaming branches today, a scalable <b style="color:#fff">tote agency network</b> tomorrow — one operator across the Eastern Cape betting value chain, facilitated by FRNF Project Advisors.</p>
+  </div>
+  <div class="strip">
+    <div class="c"><div class="l">Phase 1 Facility</div><div class="v">R1.05<span>m</span></div><div class="s">Dlamini Trust · committed</div></div>
+    <div class="c"><div class="l">Revenue Share</div><div class="v">12.5<span>%</span></div><div class="s">Gross · 12 months</div></div>
+    <div class="c"><div class="l">Yr-3 Group EBITDA</div><div class="v">R4.06<span>m</span></div><div class="s">Gaming + tote combined</div></div>
+    <div class="c"><div class="l">Target Footprint</div><div class="v">43<span>sites</span></div><div class="s">2 gaming + 41 tote</div></div>
+  </div>
+
+  <div class="inner">
+    <!-- 1 What it is -->
+    <div class="sec"><div class="n">1</div><h2>What the Transaction Is</h2><div class="r"></div></div>
+    <p class="lede"><span class="drop">C</span>enturize Industries (Pty) Ltd is a licensed gaming and betting operator. In <b>Phase 1</b>, the <b>Dlamini Trust</b> advances <b>R1,050,000</b> to establish two Fortune Spin gaming &amp; entertainment branches — <b>Aliwal North</b> (15 machines) and <b>Nqamakwe</b> (10 machines), each with sports betting terminals and a bar — on a revenue-share basis. <b>Phase 2</b> extends the relationship to a totalisator agency network: Centurize holds <b>15% of EC Tote Innovations</b> (the proposed licence holder) and has applied to operate a tote agency at <b>Engcobo (ERF 164, 207&nbsp;m²)</b>, dual-licensed with <b>Vibevero Tech</b> for fixed-odds betting, scalable to <b>41 sites</b> across the province. Phase 2 is an additional transaction, subject to its own licensing approvals and due diligence.</p>
+
+    <!-- 2 Parties + two-phase -->
+    <div class="sec"><div class="n">2</div><h2>Parties &amp; Two-Phase Structure</h2><div class="r"></div></div>
+    <div class="cols3">
+      <div class="card red">
+        <div class="k">Phase 1 · Committed</div>
+        <div class="h">Fortune Spin Gaming</div>
+        <div class="d">2 branches, gaming machines + sports betting + bar. Funded by the Dlamini Trust; secured by cession, asset charge &amp; account control. Community benefit via the Trust.</div>
+      </div>
+      <div class="card gold">
+        <div class="k">Phase 2 · Pre-DD</div>
+        <div class="h">Tote Agency Network</div>
+        <div class="d">Engcobo agency under EC Tote licence + Vibevero bookmaker, scalable to 41 sites. Plus online totalisator &amp; Centurize's online gaming rights. Funder to be determined.</div>
+      </div>
+      <div class="card ink">
+        <div class="k">The Adviser</div>
+        <div class="h">FRNF Project Advisors</div>
+        <div class="d">Independent commercial adviser facilitating the transaction, the funding structure and the full suite of definitive agreements across both phases.</div>
+      </div>
+    </div>
+
+    <!-- 3 Commercial Model -->
+    <div class="sec"><div class="n">3</div><h2>The Commercial Model</h2><div class="r"></div></div>
+    <div class="cols2">
+      <div class="terms">
+        <div class="tr"><span class="tk">Instrument</span><span class="tv">Revenue-share funding advance</span></div>
+        <div class="tr"><span class="tk">Facility (Phase 1)</span><span class="tv"><em>R1,050,000</em></span></div>
+        <div class="tr"><span class="tk">— Loan capital / Contingency</span><span class="tv">R800k / R250k</span></div>
+        <div class="tr"><span class="tk">Revenue share to funder</span><span class="tv">12.5% gross / branch</span></div>
+        <div class="tr"><span class="tk">Share duration</span><span class="tv">12 months</span></div>
+        <div class="tr"><span class="tk">Grace · Repayment</span><span class="tv">3 mo · 12 mo</span></div>
+        <div class="tr"><span class="tk">Security</span><span class="tv">Cession + charge + a/c control</span></div>
+        <div class="tr"><span class="tk">Phase 2 model</span><span class="tv">Agency commission + 15% equity</span></div>
+      </div>
+      <div>
+        <div style="font-family:'Archivo Narrow';font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:700;margin-bottom:3px;">Milestone disbursement (Phase 1)</div>
+        <div class="ms">
+          <div class="msi"><div class="nd">1</div><div class="p">10%</div><div class="a">Agreement</div></div>
+          <div class="msi"><div class="nd">2</div><div class="p">15%</div><div class="a">Premises</div></div>
+          <div class="msi"><div class="nd">3</div><div class="p">30%</div><div class="a">Setup</div></div>
+          <div class="msi"><div class="nd">4</div><div class="p">25%</div><div class="a">Equipment</div></div>
+          <div class="msi"><div class="nd">5</div><div class="p">10%</div><div class="a">Pre-launch</div></div>
+          <div class="msi go"><div class="nd">6</div><div class="p">10%</div><div class="a">Go-live</div></div>
+        </div>
+        <ul class="ticks gold" style="margin-top:7px;">
+          <li><b>Aligned returns:</b> funder earns from gross revenue from day one, not just on repayment.</li>
+          <li><b>De-risked drawdown:</b> capital released against delivery milestones, not upfront.</li>
+          <li><b>Phase 2 upside:</b> agency margin on betting turnover plus equity participation in the licence holder.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4 Business Case -->
+    <div class="sec"><div class="n">4</div><h2>The Business Case</h2><div class="r"></div></div>
+    <div class="cols2" style="grid-template-columns:1.35fr 1fr;">
+      <table class="fin">
+        <tr><th>Group (R)</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr>
+        <tr><td>Gaming gross revenue</td><td>4,200,000</td><td>4,704,000</td><td>5,268,480</td></tr>
+        <tr><td>Tote net revenue</td><td>326,400</td><td>2,872,320</td><td>7,898,880</td></tr>
+        <tr class="tot"><td>GROUP REVENUE</td><td>4,526,400</td><td>7,576,320</td><td>13,167,360</td></tr>
+        <tr><td>Gaming EBITDA</td><td>819,000</td><td>1,505,280</td><td>1,685,914</td></tr>
+        <tr><td>Tote EBITDA</td><td>97,920</td><td>861,696</td><td>2,369,664</td></tr>
+        <tr class="gold"><td><em>GROUP EBITDA</em></td><td><em>916,920</em></td><td><em>2,366,976</em></td><td><em>4,055,578</em></td></tr>
+        <tr><td>Tote sites operating</td><td>1</td><td>8</td><td>20</td></tr>
+      </table>
+      <div>
+        <ul class="ticks">
+          <li><b>Diversified revenue</b> across machine gaming, bar, tote commission &amp; fixed-odds margin.</li>
+          <li><b>First-mover</b> in under-served Eastern Cape districts with limited formal facilities.</li>
+          <li><b>Shared backbone:</b> one compliance, cash-management &amp; security platform across phases.</li>
+          <li><b>Scalable:</b> repeatable ~R340k-per-site tote format toward 41 sites.</li>
+        </ul>
+        <div style="font-size:7.4px;color:var(--grey);font-style:italic;margin-top:4px;">Assumptions: gaming R175k/branch/mo +12% p.a., 32% margin; tote R320k turnover/site/mo, 8.5% agency margin, 30% EBITDA. Full driver detail in the accompanying Excel model.</div>
+      </div>
+    </div>
+
+    <p class="disc">Strictly private &amp; confidential. Prepared by FRNF Project Advisors for discussion; "subject to contract." Phase 2 figures are illustrative planning estimates pending licensing approvals and due diligence, and do not constitute an offer or financial/legal advice. Gambling carries financial risk.</p>
+  </div>
+
+  <div class="foot">
+    <div class="tag">Building Sustainable Value. Empowering Communities. Driving Growth.</div>
+    <div class="meta"><b>FRNF PROJECT ADVISORS</b><br>+27 72 389 8079 · info@frnfadvisors.co.za</div>
+  </div>
+</div>
+</body>
+</html>
